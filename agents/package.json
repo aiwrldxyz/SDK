@@ -1,0 +1,78 @@
+{
+  "name": "@aiwrld/agents",
+  "version": "0.1.0",
+  "description": "Build AI agents on AIWRLD: ready-made tools for function calling, a policy guard with paper mode and spend caps, a client for the AIWRLD Agent OS daemon and the site's agent market routes.",
+  "license": "MIT",
+  "author": "AIWRLD",
+  "type": "module",
+  "homepage": "https://aiwrld.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiwrldxyz/SDK.git",
+    "directory": "agents"
+  },
+  "bugs": {
+    "url": "https://github.com/aiwrldxyz/SDK/issues"
+  },
+  "keywords": [
+    "aiwrld",
+    "sdk",
+    "ai-agents",
+    "agents",
+    "function-calling",
+    "tool-use",
+    "json-schema",
+    "json-rpc",
+    "trading",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tools": {
+      "types": "./dist/tools/index.d.ts",
+      "import": "./dist/tools/index.js"
+    },
+    "./policy": {
+      "types": "./dist/policy/index.d.ts",
+      "import": "./dist/policy/index.js"
+    },
+    "./daemon": {
+      "types": "./dist/daemon/index.d.ts",
+      "import": "./dist/daemon/index.js"
+    },
+    "./market": {
+      "types": "./dist/market/index.d.ts",
+      "import": "./dist/market/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@aiwrld/data": "0.1.0",
+    "@aiwrld/launch": "0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
