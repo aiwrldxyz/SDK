@@ -1,0 +1,81 @@
+{
+  "name": "@aiwrld/data",
+  "version": "0.1.0",
+  "description": "Typed reads of the AIWRLD API: coins on every chain, trades, candles, the Feed, trending, wallets, EVM reads, a live WebSocket stream and read-only perps data.",
+  "license": "MIT",
+  "author": "AIWRLD",
+  "type": "module",
+  "homepage": "https://aiwrld.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiwrldxyz/SDK.git",
+    "directory": "data"
+  },
+  "bugs": {
+    "url": "https://github.com/aiwrldxyz/SDK/issues"
+  },
+  "keywords": [
+    "aiwrld",
+    "sdk",
+    "launchpad",
+    "memecoin",
+    "solana",
+    "evm",
+    "websocket",
+    "market-data",
+    "perps",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./api": {
+      "types": "./dist/api/index.d.ts",
+      "import": "./dist/api/index.js"
+    },
+    "./live": {
+      "types": "./dist/live/index.d.ts",
+      "import": "./dist/live/index.js"
+    },
+    "./perps": {
+      "types": "./dist/perps/index.d.ts",
+      "import": "./dist/perps/index.js"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.js"
+    },
+    "./errors": {
+      "types": "./dist/errors.d.ts",
+      "import": "./dist/errors.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "viem": "^2.30.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
