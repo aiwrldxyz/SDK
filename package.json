@@ -1,0 +1,37 @@
+{
+  "name": "aiwrld-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The AIWRLD TypeScript SDK: @aiwrld/data, @aiwrld/launch and @aiwrld/agents.",
+  "license": "MIT",
+  "author": "AIWRLD",
+  "homepage": "https://aiwrld.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiwrldxyz/SDK.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aiwrldxyz/SDK/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "data",
+    "launch",
+    "agents"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "clean": "rm -rf data/dist launch/dist agents/dist"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
