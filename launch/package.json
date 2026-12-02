@@ -1,0 +1,87 @@
+{
+  "name": "@aiwrld/launch",
+  "version": "0.1.0",
+  "description": "Launch and trade on AIWRLD: Solana launches and trades signed by your wallet, direct EVM contracts resolved at runtime, multi-chain pay-from launches, fee and curve maths, and an encrypted keystore.",
+  "license": "MIT",
+  "author": "AIWRLD",
+  "type": "module",
+  "homepage": "https://aiwrld.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiwrldxyz/SDK.git",
+    "directory": "launch"
+  },
+  "bugs": {
+    "url": "https://github.com/aiwrldxyz/SDK/issues"
+  },
+  "keywords": [
+    "aiwrld",
+    "sdk",
+    "launchpad",
+    "memecoin",
+    "solana",
+    "pump.fun",
+    "raydium",
+    "meteora",
+    "jupiter",
+    "uniswap-v4",
+    "pancakeswap-infinity",
+    "evm",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./solana": {
+      "types": "./dist/solana/index.d.ts",
+      "import": "./dist/solana/index.js"
+    },
+    "./evm": {
+      "types": "./dist/evm/index.d.ts",
+      "import": "./dist/evm/index.js"
+    },
+    "./multichain": {
+      "types": "./dist/multichain/index.d.ts",
+      "import": "./dist/multichain/index.js"
+    },
+    "./math": {
+      "types": "./dist/math/index.d.ts",
+      "import": "./dist/math/index.js"
+    },
+    "./keystore": {
+      "types": "./dist/keystore/index.d.ts",
+      "import": "./dist/keystore/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@aiwrld/data": "0.1.0",
+    "@noble/curves": "^1.9.0",
+    "@solana/web3.js": "^1.98.0",
+    "viem": "^2.30.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
