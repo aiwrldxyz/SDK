@@ -1,0 +1,64 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@aiwrld/data": [
+        "../data/src/index.ts"
+      ],
+      "@aiwrld/data/api": [
+        "../data/src/api/index.ts"
+      ],
+      "@aiwrld/data/live": [
+        "../data/src/live/index.ts"
+      ],
+      "@aiwrld/data/perps": [
+        "../data/src/perps/index.ts"
+      ],
+      "@aiwrld/data/utils": [
+        "../data/src/utils/index.ts"
+      ],
+      "@aiwrld/data/errors": [
+        "../data/src/errors.ts"
+      ],
+      "@aiwrld/launch": [
+        "../launch/src/index.ts"
+      ],
+      "@aiwrld/launch/solana": [
+        "../launch/src/solana/index.ts"
+      ],
+      "@aiwrld/launch/evm": [
+        "../launch/src/evm/index.ts"
+      ],
+      "@aiwrld/launch/multichain": [
+        "../launch/src/multichain/index.ts"
+      ],
+      "@aiwrld/launch/math": [
+        "../launch/src/math/index.ts"
+      ],
+      "@aiwrld/launch/keystore": [
+        "../launch/src/keystore/index.ts"
+      ],
+      "@aiwrld/agents": [
+        "../agents/src/index.ts"
+      ],
+      "@aiwrld/agents/tools": [
+        "../agents/src/tools/index.ts"
+      ],
+      "@aiwrld/agents/policy": [
+        "../agents/src/policy/index.ts"
+      ],
+      "@aiwrld/agents/daemon": [
+        "../agents/src/daemon/index.ts"
+      ],
+      "@aiwrld/agents/market": [
+        "../agents/src/market/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "test",
+    "examples"
+  ]
+}
